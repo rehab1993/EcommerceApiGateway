@@ -1,0 +1,76 @@
+{
+  "Routes": [
+    {
+      "ServiceKey": "auth",
+      "DownstreamPathTemplate": "/api/auth/{everything}", //الشكل اللي ال جيت واي هايبعت بيه الريكوست لل ميكروسيرفس
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7001
+        }
+      ],
+      "UpstreamPathTemplate": "/auth/{everything}",
+      "UpstreamHttpMethod": [ "POST", "GET", "PUT", "DELETE" ], // (الشكل اللي المستخدم بيستدعي بيه الريكوست (العنوان اللي هايكتبه المستخدم 
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Period": "1s",
+        "PeriodTimespan": 1,
+        "Limit": 10
+      }
+    },
+    {
+      "ServiceKey": "product",
+      "DownstreamPathTemplate": "/api/product/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7002
+        }
+      ],
+      "UpstreamPathTemplate": "/product/{everything}",
+      "UpstreamHttpMethod": [ "POST", "GET", "PUT", "DELETE" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Period": "1s",
+        "PeriodTimespan": 1,
+        "Limit": 10
+      }
+    },
+    {
+      "ServiceKey": "order",
+      "DownstreamPathTemplate": "/api/order/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 7002
+        }
+      ],
+      "UpstreamPathTemplate": "/order/{everything}",
+      "UpstreamHttpMethod": [ "POST", "GET", "PUT", "DELETE" ],
+      "RateLimitOptions": {
+        "EnableRateLimiting": true,
+        "Period": "1s",
+        "PeriodTimespan": 1,
+        "Limit": 10
+      }
+    }
+  ],
+  "GlobalConfiguration": {
+     "BaseUrl": "https://localhost:7000"
+  }
+
+  //"GlobalConfiguration": {
+  //  "BaseUrl": "https://localhost:7000",
+  //  "QoSOptions": {
+  //    "ExceptionsAllowedBeforeBreaking": 3,
+  //    "DurationOfBreak": 1000,
+  //    "TimeoutValue": 5000
+  //  }
+  //}
+}
+
+
+
